@@ -6,6 +6,7 @@
   <title>Árbol Interactivo</title>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Times+New+Roman:ital,wght@0,400;0,700;1,400&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;700&display=swap');
     
     * {
       box-sizing: border-box;
@@ -334,10 +335,134 @@
         font-size: 20px;
       }
     }
+
+    /* Estilos para la sección de descripción y beneficios */
+    .description-benefits {
+      max-width: 1000px;
+      margin: 0 auto 30px;
+      padding: 0 20px;
+    }
+
+    .description-text {
+      color: #ddd;
+      font-size: 16px;
+      line-height: 1.6;
+      margin-bottom: 25px;
+      text-align: center;
+    }
+
+    .benefits-container {
+      background-color: rgba(17, 17, 17, 0.8);
+      border-radius: 10px;
+      padding: 20px;
+      margin-top: 20px;
+    }
+
+    .section-title {
+      color: #D4AF37;
+      text-align: center;
+      margin-bottom: 20px;
+      font-size: 22px;
+    }
+
+    .benefits-list {
+      color: #ddd;
+      padding-left: 20px;
+    }
+
+    .benefits-list li {
+      margin-bottom: 10px;
+      line-height: 1.5;
+    }
+
+    /* Estilos del footer */
+    footer {
+      background-color: #000;
+      color: #ccc;
+      padding: 30px 20px;
+      font-size: 0.8rem;
+      text-align: center;
+      line-height: 1.5;
+      border-top: 2px solid #ff6f00;
+      margin-top: 40px;
+      font-family: 'Playfair Display', serif;
+      width: 100%;
+    }
+
+    footer strong {
+      color: #fff;
+      font-weight: 700;
+    }
+
+    footer em {
+      color: #ffa726;
+      font-style: normal;
+      font-weight: 400;
+    }
+
+    footer a {
+      color: #F6BE00;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    .enlaces-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin: 20px 0;
+    }
+
+    .enlaces-footer a {
+      white-space: nowrap;
+    }
+
+    .contador-visitas {
+      margin-top: 25px;
+    }
+
+    .contador-visitas img {
+      max-width: 100px;
+      opacity: 0.9;
+    }
+
+    .doi-badge img,
+    .cc-logo img {
+      vertical-align: middle;
+      height: 20px;
+      margin: 0 5px;
+    }
   </style>
 </head>
 <body>
   <h1>Árbol Interactivo de Reflexión</h1>
+  
+  <section class="description-benefits">
+    <div class="intro-container">
+      <p class="description-text">
+        Es una herramienta visual y creativa que invita a docentes, niños y jóvenes a explorar sus pensamientos, emociones y metas personales. Cada parte del árbol representa un aspecto clave del crecimiento interior, promoviendo la autorreflexión, la expresión emocional y el desarrollo personal en un entorno seguro, lúdico y significativo.
+      </p>
+    </div>
+
+    <div class="benefits-container">
+      <h2 class="section-title">🌟 Beneficios</h2>
+      <ul class="benefits-list">
+        <li><strong>Fomenta la autorreflexión:</strong> Explora pensamientos, emociones y creencias personales.</li>
+        <li><strong>Fortalece la identidad:</strong> Reconoce talentos, logros y raíces que definen quién eres.</li>
+        <li><strong>Promueve la expresión emocional:</strong> Comunica sentimientos de forma creativa y segura.</li>
+        <li><strong>Estimula el pensamiento crítico y creativo:</strong> A través de preguntas visualmente guiadas.</li>
+        <li><strong>Adaptado a diferentes edades:</strong> Versiones específicas para docentes, niños y jóvenes.</li>
+        <li><strong>Favorece el diálogo y la empatía:</strong> Ideal para actividades grupales o familiares.</li>
+        <li><strong>Herramienta pedagógica y terapéutica:</strong> Útil para docentes, psicólogos y orientadores.</li>
+        <li><strong>Diseño interactivo y motivador:</strong> Estimula la participación y se puede imprimir o guardar.</li>
+      </ul>
+    </div>
+  </section>
   
   <div class="controls">
     <div class="mode-selector">
@@ -369,6 +494,44 @@
       </div>
     </div>
   </div>
+
+  <footer>
+    © 2024-2025 — Herramientas del Proyecto de Investigación: <strong>*Emociones en el Aula*</strong><br>
+    Propuesta educativa y cultural creada por <strong>Yobana Orozco Benavides</strong>, Escritora | Docente | Gestora de proyectos artísticos y pedagógicos<br><br>
+    
+    Licencia: 
+    <em>Creative Commons Atribución-NoComercial 4.0 Internacional (CC BY-NC 4.0)</em>
+    <span class="cc-logo">
+      <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">
+        <img src="https://mirrors.creativecommons.org/presskit/icons/cc.svg" alt="CC Logo">
+      </a>
+    </span>
+    <br>
+    Uso libre con fines educativos — <strong>prohibido uso comercial</strong><br><br>
+
+    Más información de la autora: 
+    <a href="https://yobanaorozcoartista.bio.link/" target="_blank" rel="noopener">yobanaorozcoartista.bio.link</a>
+
+    <div class="enlaces-footer">
+      <a href="https://orcid.org/0009-0002-9253-6429" target="_blank">ORCID</a>
+      <a href="https://www.webofscience.com/wos/?mode=Nextgen&path=%2Fwos%2Fauthor%2Frecord%2FLLM-9647-2024&IsProductCode=Yes&Init=Yes&DestApp=UA&Func=Frame&action=transfer&SrcApp=CR&SID=USW2EC0AFFb0eJYIUmqxKCgZWIVbn" target="_blank">Web of Science</a>
+      <a href="https://account.ncbi.nlm.nih.gov/?back_url=https%3A%2F%2Fwww.ncbi.nlm.nih.gov%2Fmyncbi%2F" target="_blank">NCBI</a>
+      <a href="https://es.slideshare.net/YOBANAOROZCO" target="_blank">SlideShare</a>
+      <a href="https://hq.ssrn.com/login/authentication.cfm?rectype=edit&perinf=y&partid=7786766" target="_blank">SSRN</a>
+      <a href="https://www.researchgate.net/" target="_blank">ResearchGate</a>
+      <a href="https://siise.bibliotecanacional.gov.co/siise/Login?ReturnUrl=%2fsiise%2fSeleccionAdquisiciones%2fSolicitudISSN%2fIndex" target="_blank">SIISE</a>
+      <a href="https://scientificrc.org/index.php/src/login?source=%2Findex.php%2Fsrc%2Fsubmission%2Fwizard" target="_blank">Scientific RC</a>
+      <a href="https://www.openaire.eu/annual-reports" target="_blank">OpenAIRE</a>
+      <a href="https://zenodo.org/" target="_blank">Zenodo</a>
+      <a href="https://sso.anii.org.uy/oxauth/login.htm" target="_blank">ANII</a>
+      <a href="https://rizoma.conahcyt.mx/acerca-de-mi/mi-perfil" target="_blank">Rizoma CONAHCYT</a>
+      <a href="https://papersubmission.scirp.org/paper/showAddPaper" target="_blank">SCIRP Submission</a>
+      <a href="https://utolima.academia.edu/YOBANAOROZCOBENAVIDES" target="_blank">Academia.edu</a>
+      <a href="https://www.studocu.com/co/user/yobana-orozco-benavides/15382735?origin=user-menu" target="_blank">Studocu</a>
+      <a href="https://www.calameo.com/accounts/7997056" target="_blank">Calameo</a>
+      <a href="https://www.amazon.com.mx/stores/YOBANA-OROZCO-BENAVIDES/author/B0CZG5RS1T?ref=ap_rdr&isDramIntegrated=true&shoppingPortalEnabled=true" target="_blank">Amazon</a>
+    </div>
+  </footer>
 
   <script>
     // Preguntas para cada modo
