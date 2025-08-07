@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Árbol Interactivo</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Times+New+Roman:ital,wght@0,400;0,700;1,400&display=swap');
+    
+    * {
+      box-sizing: border-box;
+      font-family: 'Times New Roman', Times, serif;
+    }
+    
+    body {
+      margin: 0;
+      background-color: #000;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      padding: 20px;
+      color: white;
+      min-height: 100vh;
+    }
+
+    h1 {
+      text-align: center;
+      color: #D4AF37;
+      margin-bottom: 20px;
+      font-weight: bold;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+    }
+
+    .app-container {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      max-width: 1000px;
+      gap: 30px;
+    }
+
+    .controls {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      margin-bottom: 10px;
+      width: 100%;
+      align-items: center;
+    }
+
+    .mode-selector {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .mode-btn, .print-btn {
+      padding: 12px 24px;
+      border: none;
+      border-radius: 30px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-weight: bold;
+      background: linear-gradient(145deg, #2c2c2c, #1a1a1a);
+      color: white;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .mode-btn::before, .print-btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+      transition: 0.5s;
+    }
+
+    .mode-btn:hover::before, .print-btn:hover::before {
+      left: 100%;
+    }
+
+    .mode-btn:hover, .print-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 12px rgba(0,0,0,0.4);
+    }
+
+    #docentes-btn {
+      border: 1px solid #4CAF50;
+    }
+
+    #ninos-btn {
+      border: 1px solid #2196F3;
+    }
+
+    #jovenes-btn {
+      border: 1px solid #FF9800;
+    }
+
+    .print-btn {
+      border: 1px solid #9C27B0;
+      margin-top: 10px;
+    }
+
+    .active-mode {
+      transform: scale(1.05);
+      box-shadow: 0 0 0 2px #D4AF37;
+    }
+
+    .tree-container {
+      position: relative;
+      width: 100%;
+      max-height: 70vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .tree-container img {
+      width: auto;
+      height: 100%;
+      max-height: 70vh;
+      display: block;
+      filter: drop-shadow(0 4px 8px rgba(0,0,0,0.5));
+    }
+
+    .input-box {
+      position: absolute;
+      width: 150px;
+      min-height: 40px;
+      font-size: 14px;
+      background-color: rgba(0, 0, 0, 0.7);
+      color: white;
+      border-radius: 8px;
+      border: 1px solid #D4AF37;
+      padding: 10px;
+      resize: none;
+      overflow: hidden;
+      transition: all 0.3s;
+    }
+
+    .input-box:focus {
+      outline: none;
+      box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.5);
+      background-color: rgba(0, 0, 0, 0.9);
+    }
+
+    /* Posiciones de los cuadros de texto */
+    #pregunta {
+      top: 5%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 30%;
+      text-align: center;
+    }
+
+    #raices {
+      bottom: 5%;
+      left: 10%;
+    }
+
+    #tallo {
+      bottom: 25%;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    #ramas {
+      top: 25%;
+      right: 5%;
+    }
+
+    #flores {
+      top: 18%;
+      left: 15%;
+    }
+
+    #pajaritos {
+      top: 8%;
+      right: 10%;
+    }
+
+    #frutos {
+      top: 38%;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    #parasitos {
+      bottom: 10%;
+      right: 5%;
+    }
+
+    .questions-container {
+      background-color: #111;
+      border-radius: 15px;
+      padding: 25px;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+      border: 1px solid #333;
+      margin-top: 20px;
+    }
+
+    .questions-title {
+      color: #D4AF37;
+      text-align: center;
+      margin-bottom: 20px;
+      font-size: 24px;
+    }
+
+    .questions-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    .question-card {
+      background-color: #222;
+      border-radius: 8px;
+      padding: 15px;
+      transition: all 0.3s;
+      border-left: 4px solid #D4AF37;
+      height: 100%;
+    }
+
+    .question-card:hover {
+      background-color: #333;
+    }
+
+    .part-title {
+      font-weight: bold;
+      color: #D4AF37;
+      display: block;
+      margin-bottom: 8px;
+      font-size: 18px;
+    }
+
+    .question-text {
+      color: white;
+      font-size: 15px;
+    }
+
+    /* Autoajuste de textareas */
+    .auto-adjust {
+      overflow: hidden;
+    }
+
+    /* Estilos para impresión */
+    @media print {
+      body {
+        background-color: black;
+        padding: 0;
+      }
+      
+      .controls {
+        display: none;
+      }
+      
+      .tree-container {
+        max-height: none;
+        height: 500px;
+        page-break-after: always;
+      }
+      
+      .input-box {
+        background-color: black !important;
+        color: white !important;
+        border: 1px solid #D4AF37 !important;
+        overflow: visible !important;
+        height: auto !important;
+      }
+      
+      .tree-container img {
+        filter: none;
+        max-height: 500px;
+      }
+      
+      .questions-container {
+        page-break-before: always;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .tree-container {
+        max-height: 60vh;
+      }
+      
+      .tree-container img {
+        max-width: 100%;
+        height: auto;
+      }
+      
+      .input-box {
+        width: 120px;
+        font-size: 13px;
+        padding: 8px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .input-box {
+        width: 100px;
+        font-size: 12px;
+        padding: 6px;
+      }
+      
+      .mode-btn, .print-btn {
+        padding: 10px 18px;
+        font-size: 14px;
+      }
+      
+      .questions-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    
+    @media (max-width: 480px) {
+      .input-box {
+        width: 80px;
+        font-size: 11px;
+        min-height: 30px;
+      }
+      
+      h1 {
+        font-size: 24px;
+      }
+      
+      .questions-title {
+        font-size: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <h1>Árbol Interactivo de Reflexión</h1>
+  
+  <div class="controls">
+    <div class="mode-selector">
+      <button id="docentes-btn" class="mode-btn active-mode">Docentes</button>
+      <button id="ninos-btn" class="mode-btn">Niños</button>
+      <button id="jovenes-btn" class="mode-btn">Jóvenes</button>
+    </div>
+    <button class="print-btn" onclick="window.print()">🖨️ Imprimir Árbol</button>
+  </div>
+  
+  <div class="app-container">
+    <div class="tree-container">
+      <img src="https://i.postimg.cc/4dTMpMLt/OIG2-1-removebg-preview.png" alt="Árbol Pedagógico">
+
+      <textarea id="pregunta" class="input-box auto-adjust" placeholder="Pregunta"></textarea>
+      <textarea id="raices" class="input-box auto-adjust" placeholder="Raíces"></textarea>
+      <textarea id="tallo" class="input-box auto-adjust" placeholder="Tallo"></textarea>
+      <textarea id="ramas" class="input-box auto-adjust" placeholder="Ramas"></textarea>
+      <textarea id="flores" class="input-box auto-adjust" placeholder="Flores"></textarea>
+      <textarea id="pajaritos" class="input-box auto-adjust" placeholder="Pajaritos"></textarea>
+      <textarea id="frutos" class="input-box auto-adjust" placeholder="Frutos"></textarea>
+      <textarea id="parasitos" class="input-box auto-adjust" placeholder="Parásitos"></textarea>
+    </div>
+    
+    <div class="questions-container">
+      <h2 id="questions-title" class="questions-title">Preguntas para Docentes</h2>
+      <div class="questions-grid" id="questions-grid">
+        <!-- Las preguntas se cargarán aquí dinámicamente -->
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Preguntas para cada modo
+    const questions = {
+      docentes: [
+        {part: "Pregunta reflexiva", text: "¿Qué tipo de docente quiero ser?", id: "pregunta"},
+        {part: "Raíces", text: "¿Qué experiencias o personas despertaron mi deseo de ser docente?", id: "raices"},
+        {part: "Tallo", text: "¿Qué valores o creencias me sostienen como educador/a hoy?", id: "tallo"},
+        {part: "Ramas", text: "¿Cuáles son mis sueños y metas como docente? ¿A qué tipo de maestro/a aspiro ser?", id: "ramas"},
+        {part: "Flores", text: "¿Qué talentos, cualidades o fortalezas tengo para ofrecer a mis estudiantes?", id: "flores"},
+        {part: "Pajaritos", text: "¿Quiénes son las personas que me inspiran y acompañan en mi camino docente?", id: "pajaritos"},
+        {part: "Frutos", text: "¿Cuáles han sido mis logros personales y académicos hasta ahora?", id: "frutos"},
+        {part: "Parásitos", text: "¿Qué hábitos, miedos o creencias limitantes debo soltar para crecer?", id: "parasitos"}
+      ],
+      ninos: [
+        {part: "Pregunta divertida", text: "¿Qué me hace feliz hoy?", id: "pregunta"},
+        {part: "Raíces", text: "¿Qué cosas me gustaban cuando era más pequeño?", id: "raices"},
+        {part: "Tallo", text: "¿Qué cosas me hacen sentir fuerte y seguro?", id: "tallo"},
+        {part: "Ramas", text: "¿Qué cosas me gustaría aprender o hacer?", id: "ramas"},
+        {part: "Flores", text: "¿Qué cosas hago bien y me hacen especial?", id: "flores"},
+        {part: "Pajaritos", text: "¿Quiénes son mis amigos y personas favoritas?", id: "pajaritos"},
+        {part: "Frutos", text: "¿Qué cosas he aprendido o logrado con esfuerzo?", id: "frutos"},
+        {part: "Parásitos", text: "¿Qué cosas me asustan o me cuestan trabajo?", id: "parasitos"}
+      ],
+      jovenes: [
+        {part: "Pregunta para reflexionar", text: "¿Quién soy y quién quiero ser?", id: "pregunta"},
+        {part: "Raíces", text: "¿Qué experiencias me han marcado hasta ahora?", id: "raices"},
+        {part: "Tallo", text: "¿En qué creo y qué principios guían mis decisiones?", id: "tallo"},
+        {part: "Ramas", text: "¿Cuáles son mis sueños y aspiraciones?", id: "ramas"},
+        {part: "Flores", text: "¿Cuáles son mis talentos y habilidades únicas?", id: "flores"},
+        {part: "Pajaritos", text: "¿Quiénes son mis modelos a seguir y apoyo?", id: "pajaritos"},
+        {part: "Frutos", text: "¿Qué logros me enorgullecen?", id: "frutos"},
+        {part: "Parásitos", text: "¿Qué miedos o limitaciones quiero superar?", id: "parasitos"}
+      ]
+    };
+
+    // Función para autoajustar textareas
+    function autoAdjust(textarea) {
+      textarea.style.height = 'auto';
+      textarea.style.height = (textarea.scrollHeight) + 'px';
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+      const docentesBtn = document.getElementById('docentes-btn');
+      const ninosBtn = document.getElementById('ninos-btn');
+      const jovenesBtn = document.getElementById('jovenes-btn');
+      const questionsTitle = document.getElementById('questions-title');
+      const questionsGrid = document.getElementById('questions-grid');
+      const textareas = document.querySelectorAll('.auto-adjust');
+      
+      // Autoajustar textareas al cargar
+      textareas.forEach(textarea => {
+        autoAdjust(textarea);
+        // Autoajustar mientras se escribe
+        textarea.addEventListener('input', function() {
+          autoAdjust(this);
+        });
+      });
+      
+      // Función para cargar preguntas
+      function loadMode(mode) {
+        // Cambiar título
+        const modeTitle = mode === 'docentes' ? 'Docentes' : mode === 'ninos' ? 'Niños' : 'Jóvenes';
+        questionsTitle.textContent = `Preguntas para ${modeTitle}`;
+        questionsTitle.style.color = mode === 'docentes' ? '#4CAF50' : mode === 'ninos' ? '#2196F3' : '#FF9800';
+        
+        // Limpiar grid de preguntas
+        questionsGrid.innerHTML = '';
+        
+        // Cargar preguntas
+        questions[mode].forEach(item => {
+          const card = document.createElement('div');
+          card.className = 'question-card';
+          card.innerHTML = `
+            <span class="part-title">${item.part}</span>
+            <p class="question-text">${item.text}</p>
+          `;
+          questionsGrid.appendChild(card);
+        });
+      }
+      
+      // Función para cambiar de modo
+      function setActiveMode(btn, mode) {
+        // Remover clase active de todos los botones
+        [docentesBtn, ninosBtn, jovenesBtn].forEach(b => b.classList.remove('active-mode'));
+        
+        // Agregar clase active al botón seleccionado
+        btn.classList.add('active-mode');
+        
+        // Cargar preguntas
+        loadMode(mode);
+      }
+      
+      // Event listeners para los botones
+      docentesBtn.addEventListener('click', () => setActiveMode(docentesBtn, 'docentes'));
+      ninosBtn.addEventListener('click', () => setActiveMode(ninosBtn, 'ninos'));
+      jovenesBtn.addEventListener('click', () => setActiveMode(jovenesBtn, 'jovenes'));
+      
+      // Cargar modo docentes por defecto
+      loadMode('docentes');
+    });
+  </script>
+</body>
+</html>
